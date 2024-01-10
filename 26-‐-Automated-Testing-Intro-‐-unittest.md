@@ -36,7 +36,6 @@ class TestAddFunction(unittest.TestCase):
 
 ```
 
-
 Testing a PersonalCode class:  
 
 **PersonalCode class:**
