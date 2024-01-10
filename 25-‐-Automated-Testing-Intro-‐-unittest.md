@@ -124,3 +124,49 @@ python -m unittest tests
 This command will run all tests in the tests directory.
 
 Note that if you are using a test runner other than unittest, the command to run tests may be different. Check the documentation for your test runner to learn more.
+
+# Exercises
+
+## Exercise 1
+
+In this exercise, you will write tests for a simple Python function that manipulates strings. The function reverse_and_upper takes a string as input, reverses it, and converts it to uppercase.
+
+```
+def reverse_and_upper(s):
+    return s[::-1].upper()
+```
+
+Write a unit test class for the reverse_and_upper function. Your test class should include the following:
+
+* A test method to check if the function correctly reverses and converts to uppercase a regular string.
+* A test method to verify the function's behavior with an empty string.
+* A test method to ensure the function handles a string of numbers correctly.
+* (Optional) Any additional test case you think is necessary.
+
+## Exercise 2
+
+You will be testing a custom exception in a Python class. The class BankAccount has methods to deposit and withdraw money. A custom exception InsufficientFunds is raised when a withdrawal attempt is made with insufficient funds in the account.
+
+```
+class InsufficientFunds(Exception):
+    pass
+
+class BankAccount:
+    def __init__(self, balance=0):
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount
+
+    def withdraw(self, amount):
+        if amount > self.balance:
+            raise InsufficientFunds("Insufficient funds in the account")
+        self.balance -= amount
+```
+
+Write a unit test class for the BankAccount class. Your test class should include:
+
+* A test method to check successful deposit.
+* A test method to verify successful withdrawal when funds are sufficient.
+* A test method to ensure that an InsufficientFunds exception is raised when trying to withdraw more than the account balance.
+* (Optional) Any additional test cases you find necessary.
