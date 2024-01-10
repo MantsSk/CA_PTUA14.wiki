@@ -18,8 +18,7 @@ By separating tests from the main code, you can keep your codebase clean and foc
   
 
 # Examples
-
-after 
+ 
 Testing a simple function:  
 
 ```python
@@ -38,37 +37,51 @@ class TestAddFunction(unittest.TestCase):
 ```
 
 
-Testing a class with setup and teardown:  
+Testing a PersonalCode class:  
 
-```python
+**PersonalCode class:**
+```
+class PersonalCode:
+    
+    def __init__(self, kodas):
+        self.__kodas = kodas
+    
+    def return_last_four(self):
+        return str(self.__kodas)[-4:]
+    
+    def return_first_four(self):
+        return str(self.__kodas)[:4]
+
+    @property
+    def kodas(self):
+        return self.__kodas
+
+    @kodas.setter
+    def kodas(self,new_value):
+        self.__kodas = new_value
+```
+
+**Testing:**
+```
 import unittest
+import datetime
+from personal_code import PersonalCode
 
-class Counter:
-    
-    def __init__(self):
-        self.count = 0
-        
-    def increment(self):
-        self.count += 1
-        
-    def reset(self):
-        self.count = 0
+class TestKodas(unittest.TestCase):
 
-class TestCounter(unittest.TestCase):
-    
     def setUp(self):
-        self.counter = Counter()
-        
-    def tearDown(self):
-        self.counter.reset()
-        
-    def test_increment(self):
-        self.assertEqual(self.counter.count, 0)
-        self.counter.increment()
-        self.assertEqual(self.counter.count, 1)
-        self.counter.increment()
-        self.assertEqual(self.counter.count, 2)
+        self.test_code = "33309240063"
+        self.kodas = PersonalCode(self.test_code)
 
+    def test_last_4_personal_code(self):
+        self.kodas = PersonalCode(self.test_code) # name 'PersonalCode' is not defined
+        self.assertEqual(self.kodas.return_last_four(), self.test_code[-4:]) 
+
+    def test_first_4_personal_code(self):
+        self.assertEqual(self.kodas.return_first_four(), self.test_code[:4])
+
+if __name__ == '__main__':
+    unittest.main()
 ```
 
 
@@ -87,8 +100,9 @@ class TestDivideFunction(unittest.TestCase):
     def test_divide(self):
         self.assertEqual(divide(4, 2), 2)
         self.assertRaises(ZeroDivisionError, divide, 4, 0)
-
 ```
+
+There are multiple asserts that you can read about here -> https://kapeli.com/cheat_sheets/Python_unittest_Assertions.docset/Contents/Resources/Documents/index
 
 
 # How to run
