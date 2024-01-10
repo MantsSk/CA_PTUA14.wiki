@@ -114,11 +114,6 @@ Here's an example of how to use this command to run tests in a file named test_m
 python -m unittest tests.test_my_module
 ```
 
-This command will run all the tests defined in the test_my_module.py file. You can also use wildcards to run all tests in a directory or package:
-
-```bash
-python -m unittest tests
-```
 
 
 This command will run all tests in the tests directory.
