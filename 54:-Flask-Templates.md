@@ -274,3 +274,4 @@ Additionally, we explored template inheritance, a powerful feature that enables 
 ### Exercise:
 
 Re-create the portfolio website using Flask and Templates. Use inheritance. Make it have separate pages instead of sections being added into one page: 
+[https://github.com/MantsSk/CA_PTUA10/tree/master/Portfolio](https://github.com/MantsSk/CA_PTUA10/tree/master/Portfolio)
