@@ -29,8 +29,10 @@ To use this template with Flask, you'll need to render it using the render_templ
 
 Create an HTML file inside it (you can name it index.html) and place the sample template provided above. The structure should look something like this:
 
-index.html file
+![image](https://github.com/MantsSk/CA_PTUA10/assets/22573801/ecdf2222-3285-42e5-9aa9-2bb03870498a)
 
+
+index.html file
 ```
 <!DOCTYPE html>
 <html lang="en">
@@ -62,6 +64,7 @@ if __name__ == '__main__':
 
 If we run the website, we will get the following result:
 
+![image](https://github.com/MantsSk/CA_PTUA10/assets/22573801/8d2d3d4e-36bf-4521-880e-6d7306e8f3db)
 
 How to pass and iterate over Python data structures in a template?
 In our template, we can pass more complex data structures. For example:
@@ -102,7 +105,7 @@ def index():
 
 We will see a result like this:
 
-Result
+![image](https://github.com/MantsSk/CA_PTUA10/assets/22573801/debd3a02-2979-42b3-a934-f6e63afee0f2)
 
 Here is a rough passing of a dictionary list, and we can see it. To display the list comprehensively, we need to iterate through each of its objects and display their values. We can iterate using a for loop. To use a for loop, its code needs to be written between {% %}.
 
@@ -118,7 +121,7 @@ Here is a rough passing of a dictionary list, and we can see it. To display the 
 
 Now we see a much nicer and tidier result:
 
-Result
+![image](https://github.com/MantsSk/CA_PTUA10/assets/22573801/35c5aa8a-ba3d-4493-b5f6-956dd6c7ba43)
 
 As you can see, we display the parameters obtained from the URL.
 
@@ -231,11 +234,11 @@ By using template inheritance, you can maintain consistency across your website 
 
 So now when you open the main page (example - http://127.0.0.1:5000/), you will see the main content with posts:
 
-Main Page
+![image](https://github.com/MantsSk/CA_PTUA10/assets/22573801/9c761866-eeff-452e-9534-6284938d9fd8)
 
 And when you open the profile page (example - http://127.0.0.1:5000/profile/mantas), you will see profile info:
 
-Profile Page
+![image](https://github.com/MantsSk/CA_PTUA10/assets/22573801/d68eb162-e72f-4dbe-a0f8-dccf46b32c99)
 
 As you see, both pages have header content inherited from base.html.
 
@@ -267,3 +270,7 @@ Using url_for allows your Flask application to be more flexible and maintainable
 In this lesson, we explored the fundamentals of using HTML templates with Flask. We started by understanding the concept of templates and how they allow for dynamic content rendering in web applications. Flask utilizes the Jinja2 template engine, which facilitates the manipulation of template content efficiently.
 
 Additionally, we explored template inheritance, a powerful feature that enables the creation of base templates containing common elements shared across multiple pages.
+
+### Exercise:
+
+Re-create the portfolio website using Flask and Templates. Use inheritance. 
