@@ -300,7 +300,6 @@ Additionally, we explored template inheritance, a powerful feature that enables 
 * Create a Flask application with a route that renders a basic HTML template.
 * The template should display a simple greeting message, e.g., "Hello, World!".
 * Use the render_template function to render the HTML template.
-* Extend the previous exercise by passing a variable to the template.
 * Modify the template to display the passed variable dynamically, e.g., "Hello, {{ name }}!".
 * Test by rendering the template with different variable values.
 
