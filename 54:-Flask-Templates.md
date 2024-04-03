@@ -271,7 +271,33 @@ In this lesson, we explored the fundamentals of using HTML templates with Flask.
 
 Additionally, we explored template inheritance, a powerful feature that enables the creation of base templates containing common elements shared across multiple pages.
 
-### Exercise:
+## Exercise:
 
+### Exercise 1:
+
+* Create a Flask application with a route that renders a basic HTML template.
+* The template should display a simple greeting message, e.g., "Hello, World!".
+* Use the render_template function to render the HTML template.
+* Extend the previous exercise by passing a variable to the template.
+* Modify the template to display the passed variable dynamically, e.g., "Hello, {{ name }}!".
+* Test by rendering the template with different variable values.
+
+### Exercise 2:
+Can be used with content from previous exercise:
+
+* Define a list of dictionaries containing information about multiple posts, including date, author, title, and content.
+* Pass this list to a template and iterate over each post to display its details.
+* Ensure proper formatting of dates and content in the template.
+
+### Exercise 3:
+
+Can be used with content from previous exercise:
+
+* Create a base HTML template containing common elements like header, footer, and navigation menu.
+* Create child templates for different pages (e.g., home page, profile page) that inherit from the base template.
+* Override specific sections (e.g., title, content) in the child templates as needed.
+* Test by rendering different child templates and ensure that common elements are inherited correctly.
+
+### Exercise 4:
 Re-create the portfolio website using Flask and Templates. Use inheritance. Make it have separate pages instead of sections being added into one page: 
 [https://github.com/MantsSk/CA_PTUA10/tree/master/Portfolio](https://github.com/MantsSk/CA_PTUA10/tree/master/Portfolio)
