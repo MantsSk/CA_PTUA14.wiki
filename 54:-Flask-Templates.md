@@ -227,7 +227,6 @@ Don’t forget to modify the route in app.py accordingly:
 @app.route('/profile/<name>')
 def profile(name) -> Response:
     return render_template('profile.html', name='Jonas')
-By using template inheritance, you can maintain consistency across your website while also allowing flexibility to customize specific pages as needed.
 ```
 
 So now when you open the main page (example - http://127.0.0.1:5000/), you will see the main content with posts:
