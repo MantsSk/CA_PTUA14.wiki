@@ -101,7 +101,7 @@ def index():
     <h1>Posts</h1>
     {{ posts }}  
 </body>
-
+```
 
 We will see a result like this:
 
@@ -122,8 +122,6 @@ Here is a rough passing of a dictionary list, and we can see it. To display the 
 Now we see a much nicer and tidier result:
 
 ![image](https://github.com/MantsSk/CA_PTUA10/assets/22573801/35c5aa8a-ba3d-4493-b5f6-956dd6c7ba43)
-
-As you can see, we display the parameters obtained from the URL.
 
 ## Template Inheritance
 
@@ -265,6 +263,31 @@ url_for('index') generates the URL for the index route, which is mapped to the m
 url_for('profile', name='Mantas') generates the URL for the profile endpoint with the name parameter set to "Mantas". This will generate a URL like "/profile/Mantas".
 
 Using url_for allows your Flask application to be more flexible and maintainable, as it automatically adjusts URLs if the routing structure changes.
+
+### Static folder and loading CSS files
+
+To load your CSS, you need to move the CSS file to the static directory, as static files like CSS should not be placed within the templates folder. Once the CSS file is in the static directory, you can use url_for to generate the URL for loading it into your templates. If static folder does not exist, create it.
+
+Here are the step by step instructions:
+* Move styles.css to the static directory: Ensure that styles.css is located in the static directory of your Flask application. If it does not exist, create it
+* Link styles.css in your HTML template (base.html) using url_for, example would be like this:
+```<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">```
+
+The code above generates the URL for the static file styles.css located in the static directory of your application.
+
+The result should look like this:
+
+![image](https://github.com/MantsSk/CA_PTUA10/assets/22573801/012dc360-9dfa-43ed-be90-b5cafac63089)
+
+base.html head section will look something like this:
+```
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}My Website{% endblock %}</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='index.css') }}">
+</head>
+```
+
 
 ### Summary
 In this lesson, we explored the fundamentals of using HTML templates with Flask. We started by understanding the concept of templates and how they allow for dynamic content rendering in web applications. Flask utilizes the Jinja2 template engine, which facilitates the manipulation of template content efficiently.
