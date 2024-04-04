@@ -320,5 +320,4 @@ Can be used with content from previous exercise:
 * Test by rendering different child templates and ensure that common elements are inherited correctly.
 
 ### Exercise 4:
-Re-create the portfolio website using Flask and Templates. Use inheritance. Make it have separate pages instead of sections being added into one page: 
-[https://github.com/MantsSk/CA_PTUA10/tree/master/Portfolio](https://github.com/MantsSk/CA_PTUA10/tree/master/Portfolio)
+Re-create the portfolio website using Flask and Templates. Use inheritance. Make it use template inheritance so it wouldn't use the same code in different files - https://github.com/MantsSk/CA_PTUA10/tree/master/PortfolioMultiPageFIXITPLS
