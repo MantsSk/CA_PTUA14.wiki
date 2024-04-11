@@ -1,0 +1,109 @@
+## Introduction to Forms in Flask
+
+In web development, forms are essential for collecting and processing user input. Flask, offers two main ways to work with forms: using plain HTML forms and using Flask-WTF (Flask Form). Each approach has its own benefits and use cases.
+
+### Using HTML Forms in Flask
+
+HTML forms are the backbone of web-based data collection. In Flask, you can create HTML forms directly within your templates using the <form> tag and various input elements such as <input>, <textarea>, and <select>. Here's a basic example of an HTML form in a Flask template:
+
+
+```
+hey
+```
+
+In this form:
+
+* method="POST" specifies that the form data should be sent to the server using the HTTP POST method.
+* action="/submit" specifies the URL where the form data should be submitted.
+* Each input field has a name attribute, which is used to identify the form fields when the form is submitted.
+* The required attribute is used to specify that a field must be filled out before submitting the form.
+
+To handle form submissions in Flask, you can use the request object to access form data in your view functions. Here's an example of how you might handle the form submission:
+
+```
+from flask import Flask, request
+
+app = Flask(__name__)
+
+@app.route('/submit', methods=['POST'])
+def submit_form():
+    username = request.form['username']
+    password = request.form['password']
+    # Process the form data (e.g., validate, save to database, etc.)
+    return 'Form submitted successfully!'
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+Notice that we added additional argument in app.route: `methods="POST`. This will let us our route not only perform GET requests, but also POST request as well.
+
+You can upgrade this function to send data to database:
+
+```
+@app.route('/submit', methods=['POST'])
+def submit_form():
+    username = request.form['username']
+    password = request.form['password']
+    new_user = User(username=username, password=password)
+    db.session.add(new_user)
+    db.session.commit()
+    return 'Form submitted successfully!'
+```
+
+Full code would look like this:
+
+**app.py:**
+```
+from flask import Flask, request, render_template
+from flask_sqlalchemy import SQLAlchemy
+
+app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///users.db'
+db = SQLAlchemy(app)
+
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(80), unique=True, nullable=False)
+    password = db.Column(db.String(120), nullable=False)
+
+@app.route('/')
+def home():
+    return render_template('index.html')
+
+@app.route('/submit', methods=['POST'])
+def submit_form():
+    username = request.form['username']
+    password = request.form['password']
+    new_user = User(username=username, password=password)
+    db.session.add(new_user)
+    db.session.commit()
+    return 'Form submitted successfully!'
+
+if __name__ == '__main__':
+    with app.app_context():
+        db.create_all()
+        
+    app.run(debug=True)
+```
+
+**index.html:**
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Form</title>
+</head>
+<body>
+    <form method="POST" action="/submit">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
+```
