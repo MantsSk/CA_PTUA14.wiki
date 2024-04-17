@@ -251,14 +251,14 @@ Create a web application with login and register functionality for users to regi
     * Email field
     * Password field
     * Submit button
-4. Create Login Page: - [Reference lesson](https://github.com/MantsSk/CA_PTUA10/wiki/54:-Flask-Templates), [Reference Lesson ](https://github.com/MantsSk/CA_PTUA10/wiki/56:-Flask-Forms)
+4. Create Login Page: - [Reference lesson](https://github.com/MantsSk/CA_PTUA10/wiki/54:-Flask-Templates), [Reference Lesson ](https://github.com/MantsSk/CA_PTUA10/wiki/56:-Flask-Forms), [Reference Lesson](https://github.com/MantsSk/CA_PTUA10/wiki/53.-Flask:-Routing)
   * Define a route "/login" for the login page.
   * Implement a function to handle GET and POST requests.
   * On GET request, render the login template (login form).
   * On POST request, handle login form data.
   * If login is successful, return "Logged in successfully" text.
   * If login fails, return "Invalid email or password" text. (Check if user with provided email and password exists)
-5. Create Login HTML Template: - [Reference lesson](https://github.com/MantsSk/CA_PTUA10/wiki/54:-Flask-Templates), [Reference Lesson ](https://github.com/MantsSk/CA_PTUA10/wiki/56:-Flask-Forms)
+5. Create Login HTML Template: - [Reference lesson](https://github.com/MantsSk/CA_PTUA10/wiki/54:-Flask-Templates)
   * Create a "login.html" template.
   * Design the template to include a login form with:
     * Email field
