@@ -10,6 +10,11 @@ from flask import Flask, render_template, request, redirect, url_for, session
 from flask_sqlalchemy import SQLAlchemy
 ```
 
+Some new imports that you might notice:
+* redirect: redirect is a function provided by Flask that generates an HTTP redirect response to a specified URL. It is commonly used to redirect users to another page after performing a certain action, such as form submission or login.
+
+* session: session is a dictionary-like object provided by Flask that allows you to store user-specific information across multiple requests. It uses cookies to store data on the client side and provides a simple way to implement user sessions in Flask applications.
+
 ## Preparing database
 
 First of all, let's initialize SQLAlchemy to create a User class, with its help we will store the User data:
@@ -87,4 +92,55 @@ def login():
 * After successful login, we redirect the user to the homepage (redirect(url_for('home'))).
 * If the username or password is incorrect, or if no user with the provided username exists, we render the login form template again (render_template('login.html')) with an error message indicating invalid credentials.
 
-So now, you should see 
+So now, you should see that we can log in. However, there is nothing that indicates that we logged in. If you take a look at our provided template, the code for showing user name is already there: 
+
+```
+<div class="navbar">
+    <a class="{% if active == 'home' %}active{% endif %}" href="{{ url_for('home') }}">Home</a>
+    {% if username %}
+        <a href="{{ url_for('logout') }}">Logout</a>
+        <span style="float:right; color:white; padding-right: 20px;">Hello, {{ username }}!</span>
+    {% else %}
+        <a href="{{ url_for('register') }}">Register</a>
+        <a href="{{ url_for('login') }}">Login</a>
+    {% endif %}
+</div>
+```
+
+More specifically:
+
+```
+{% if username %}
+```
+
+This is a conditional statement in the Jinja2 templating language, which is used within Flask templates. It checks if the variable username is defined or not. If the username is defined (i.e., if the user is logged in), the subsequent code block will be executed:
+
+```        
+<span style="float:right; color:white; padding-right: 20px;">Hello, {{ username }}!</span>
+```
+
+## Showing user name
+
+Why our template doesn't show anything right now? Well, because we don't pass username in our home route :) Let's modify our index route to provide the username value:
+
+```
+@app.route('/')
+def home():
+    if 'username' in session:
+        return render_template('index.html', username=session['username'])
+    else:
+        return render_template('index.html')
+```
+
+```if 'username' in session:```:
+
+This condition checks if the 'username' key is present in the session object. If the user is logged in (i.e., their username is stored in the session), this condition evaluates to True.
+
+```return render_template('index.html', username=session['username']): ```:
+
+If the user is logged in, this line renders the index.html template and passes the username stored in the session as a variable called username. This allows the template to display personalized content, such as a welcome message.
+
+
+
+
+
