@@ -107,6 +107,12 @@ if __name__ == '__main__':
 
 ## Using Flask-WTF instead
 
+Install flask-wtf with:
+```
+pip install Flask-WTF
+pip install WTForms
+```
+
 
 Flask-WTF is a Flask extension that makes working with forms even easier by providing a higher-level interface for defining and validating forms. It integrates seamlessly with Flask and allows you to define forms as classes. Here's an example of how to define a form using Flask-WTF:
 
