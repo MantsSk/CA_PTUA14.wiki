@@ -116,8 +116,11 @@ More specifically:
 Do you remember this line of code and what does it do? It is a conditional statement in the Jinja2 templating language, which is used within Flask templates. It checks if the variable username is defined or not. If the username is defined (i.e., if the user is logged in), the subsequent code block will be executed:
 
 ```        
-<span style="float:right; color:white; padding-right: 20px;">Hello, {{ username }}!</span>
+        <a href="{{ url_for('logout') }}">Logout</a>
+        <span style="float:right; color:white; padding-right: 20px;">Hello, {{ username }}!</span>
 ```
+
+Meaning it will show a logout button and "Hello *your username* message.
 
 ## Showing user name
 
@@ -141,6 +144,23 @@ This condition checks if the 'username' key is present in the session object. If
 If the user is logged in, this line renders the index.html template and passes the username stored in the session as a variable called username. This allows the template to display personalized content, such as a welcome message.
 
 And now we have our login/registration system set up :) Obviously it's still not safe, we don't has the passwords in the database and etc. But the prototype is already there for us.
+
+## Implementing logout
+
+```
+@app.route('/logout')
+def logout():
+    session.pop('username', None)
+    return redirect(url_for('home'))
+```
+
+Specifically this line:
+
+```session.pop('username', None)``` 
+
+This line removes the 'username' key from the session dictionary. If the key doesn't exist, it returns None.
+
+And that is all for today. Yes, this is only a prototype and many safety features are not there, but you built a prototype that we are going to expand.
 
 ## Exercise:
 
