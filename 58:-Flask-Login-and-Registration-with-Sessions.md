@@ -1,6 +1,6 @@
 # Flask Login and Registration
 
-Today we will be making a simple login/registration system for our website. To start with this lesson, clone (or copy) this starting code. It has some routes, templates, and styling prepared. 
+Today we will be making a simple login/registration system for our website. To start with this lesson, clone (or copy) this starting code. It has some routes, templates, and styling prepared. https://github.com/MantsSk/CA_PTUA10/tree/master/58Pamoka%20-%20FlaskLoginSessions/starting_code
 
 We'll use Flask's session management to handle user sessions.
 
@@ -163,5 +163,21 @@ This line removes the 'username' key from the session dictionary. If the key doe
 And that is all for today. Yes, this is only a prototype and many safety features are not there, but you built a prototype that we are going to expand.
 
 ## Exercise:
+
+This exercise entails building a Flask application for a blog platform. The application will feature functionalities for user authentication (login, register, and logout), as well as CRUD operations for managing blog posts (create, view, edit, and delete posts). Your objective is to implement and fix all necessary routes and HTML templates to make the application fully work.
+
+Issues to fix:
+
+1. Whatever I do, I always get errors that User and Post does not exist. Can you please resolve this?
+2. I fail to register two accounts, only one is possible. Please fix this!
+3. It seems like I login, but actually I don't. Even though I submit the login form without any errors - I still fail to do it. Resolve it.
+4. Whenever I try to create post - it just does not get created! Solve the issue.
+5. Currently, user is unable to delete his posts. Add buttons to each of his posts that deletes them. 
+6. Something wrong with post preview (when pressing on a post). Probably something is unfinished. Please finish implementing code and resolve the problem.
+7. I would love a welcoming message with my username in the home page near the log out button. Please add it.
+8. I should be able to log out. Currently I fail to do so. Please finish logout implementation.
+9. I can not find a way to edit the post. Please make it possible to do so!
+
+Use this starting code: https://github.com/MantsSk/CA_PTUA10/tree/master/58Pamoka%20-%20FlaskLoginSessions/uzduotis
 
 
