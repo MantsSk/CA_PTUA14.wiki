@@ -40,7 +40,7 @@ if __name__ == '__main__':
 
 ## Register route and sessions
 
-Currently if hit "Register" button, nothing happens. Lets implement the register route:
+Currently if we hit "Register" button, nothing happens. Lets implement the register route:
 
 ```
 @app.route('/register', methods=['GET', 'POST'])
@@ -92,7 +92,7 @@ def login():
 * After successful login, we redirect the user to the homepage (redirect(url_for('home'))).
 * If the username or password is incorrect, or if no user with the provided username exists, we render the login form template again (render_template('login.html')) with an error message indicating invalid credentials.
 
-So now, you should see that we can log in. However, there is nothing that indicates that we logged in. If you take a look at our provided template, the code for showing user name is already there: 
+So now, you should see that we can log in. However, there is nothing that indicates that we logged in. If you take a look at our provided template, the code for showing the user name is already there: 
 
 ```
 <div class="navbar">
@@ -113,7 +113,7 @@ More specifically:
 {% if username %}
 ```
 
-This is a conditional statement in the Jinja2 templating language, which is used within Flask templates. It checks if the variable username is defined or not. If the username is defined (i.e., if the user is logged in), the subsequent code block will be executed:
+Do you remember this line of code and what does it do? It is a conditional statement in the Jinja2 templating language, which is used within Flask templates. It checks if the variable username is defined or not. If the username is defined (i.e., if the user is logged in), the subsequent code block will be executed:
 
 ```        
 <span style="float:right; color:white; padding-right: 20px;">Hello, {{ username }}!</span>
@@ -140,7 +140,8 @@ This condition checks if the 'username' key is present in the session object. If
 
 If the user is logged in, this line renders the index.html template and passes the username stored in the session as a variable called username. This allows the template to display personalized content, such as a welcome message.
 
+And now we have our login/registration system set up :) Obviously it's still not safe, we don't has the passwords in the database and etc. But the prototype is already there for us.
 
-
+## Exercise:
 
 
