@@ -8,28 +8,26 @@ Prieš tęsdami šiandienos paskaitą, pasidarykime Flask svetainę remdamiesi p
 Iš pradžių padarome, kad žinutės būtų atvaizduojamos pagrindiniame html (base.html). Vietoje, kur atvaizduojamas puslapio turinys (page content), prieš pat bloką "block content", įrašome šį kodą:
 
 ```<!-- Page Content -->
-<div class="container">
+<div>
     <br>
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
             {% for category, message in messages %}
-                <div class="alert alert-{{ category }}">
+                <div>
                     {{ message }}
                 </div>
             {% endfor %}
         {% endif %}
     {% endwith %}
-    {% block content %}
-    {% endblock %}
 </div>
 ```
-
-Šiame kode gaunamos visos žinutės (messages) kartu su kategorijomis (success, danger, error ir pan) ir atvaizduojamas jų tekstas, pagal kategoriją atitinkamai pritaikant bootstrap stilių (atitinkamą spalvą).
 
 Tuomet galime aktyvuoti pranešimo žinutes kode, pavyzdžiui:
 
 ```
 flash('Sėkmingai prisiregistravote! Galite prisijungti', 'success')
+
+"sucess" klasė bus pridedama prie žinutės. 
 ```
 
 Tam kviečiama flash funkcija ir į argumentus paduodamas žinutės tekstas (pirmas argumentas) ir kategorija.
@@ -44,7 +42,7 @@ Panaudosime flask-login, kuris turi daugiau funkcijų, nei tiesiog sessions naud
 from flask_login import LoginManager, UserMixin, current_user, logout_user, login_user, login_required
 
 login_manager = LoginManager(app)
-login_manager.login_view = 'prisijungti'
+login_manager.login_view = 'home'
 ```
 
 Viršuje iš flask_login modulio importuojame visus reikiamus objektus ir funkcijas
@@ -54,27 +52,13 @@ Toliau: pirma eilutė inicijuoja patį objektą, antra - nurodo html puslapį, k
 ## Modifikuojame vartotojo sqlalchemy klasę:
 
 ```
-class Vartotojas(db.Model, UserMixin):
-    __tablename__ = "vartotojas"
+class User(db.Model, UserMixin):
     id = db.Column(db.Integer, primary_key=True)
-    vardas = db.Column("Vardas", db.String(20), unique=True, nullable=False)
-    el_pastas = db.Column("El. pašto adresas", db.String(120), unique=True, nullable=False)
-    slaptazodis = db.Column("Slaptažodis", db.String(60), unique=True, nullable=False)
+    username = db.Column(db.String(20), unique=True, nullable=False)
+    password = db.Column(db.String(60), nullable=False)
 ```
 
 Nuo įprastos klasės skiriasi tuo, kad papildomai paveldi importuotą UserMixin klasę.
-
-## Sukuriame įrašo sqlalchemy klasę:
-
-```
-class Irasas(db.Model):
-    __tablename__ = "irasas"
-    id = db.Column(db.Integer, primary_key=True)
-    data = db.Column("Data", db.DateTime)
-    irasas = db.Column("irasas", db.Integer)
-    vartotojas_id = db.Column(db.Integer, db.ForeignKey("vartotojas.id"))
-    vartotojas = db.relationship("Vartotojas", backref="irasai")
-```
 
 ## Sukuriame papildomą metodą:
 
@@ -84,7 +68,7 @@ Kuriuo login_manageris pasiims iš duomenų bazės vartotojo objektą:
 def load_user(vartotojo_id):
     return Vartotojas.query.get(int(vartotojo_id))
 ```
-## Sukuriame formas:
+## Perdarykime formas su flask_wtf. Galime sukurti atskirą forms.py failą, kuriame bus toks kodas:
 
 ```
 from flask_wtf import FlaskForm
@@ -93,14 +77,13 @@ from wtforms.validators import DataRequired, ValidationError, EqualTo
 import app
 
 
-class RegistracijosForma(FlaskForm):
-    vardas = StringField('Vardas', [DataRequired()])
-    el_pastas = StringField('El. paštas', [DataRequired()])
-    slaptazodis = PasswordField('Slaptažodis', [DataRequired()])
-    patvirtintas_slaptazodis = PasswordField("Pakartokite slaptažodį", [EqualTo('slaptazodis', "Slaptažodis turi sutapti.")])
+class RegistrationForm(FlaskForm):
+    name = StringField('Vardas', [DataRequired()])
+    password = PasswordField('Slaptažodis', [DataRequired()])
+    confirm_password = PasswordField("Pakartokite slaptažodį", [EqualTo('password', "Slaptažodis turi sutapti.")])
     submit = SubmitField('Prisiregistruoti')
 
-    def validate_vardas(self, vardas):
+    def validate_name(self, vardas):
         with app.app.app_context():
             vartotojas = app.Vartotojas.query.filter_by(
                 vardas=vardas.data).first()
@@ -108,49 +91,37 @@ class RegistracijosForma(FlaskForm):
                 raise ValidationError(
                     'Šis el. pašto adresas panaudotas. Pasirinkite kitą.')
 
-    def validate_el_pastas(self, el_pastas):
-        with app.app.app_context():
-            vartotojas = app.Vartotojas.query.filter_by(
-                el_pastas=el_pastas.data).first()
-            print(vartotojas)
-            if vartotojas:
-                raise ValidationError(
-                    'Šis vardas panaudotas. Pasirinkite kitą.')
-
-
-class PrisijungimoForma(FlaskForm):
-    el_pastas = StringField('El. paštas', [DataRequired()])
+class LoginForm(FlaskForm):
+    name = StringField('Vardas', [DataRequired()])
     slaptazodis = PasswordField('Slaptažodis', [DataRequired()])
     prisiminti = BooleanField("Prisiminti mane")
     submit = SubmitField('Prisijungti')
-
-class IrasasForm(FlaskForm):
-    irasas = TextAreaField('Irasas', [DataRequired()])
-    submit = SubmitField('Prideti irasa')
 ```
 
 Paaiškinimai:
 
 * Slaptažodis saugomas specialiame PasswordField lauke, kad įvedant jis būtų paslėpiamas.
 * patvirtintas_slaptazodis turi validatorių EqualTo, kuris validuoja tik tada, kad šis laukas sutampa su slaptažodžio lauku.
-* Po registracijos yra du papildomi metodai, kurie yra meta klaidas, jei įvedami vardai ir el. paštai jau yra duomenų bazėje.
+* Po registracijos yra du papildomi metodai, kurie meta klaidas, jei įvedami vardai jau yra duomenų bazėje.
 * Prisijungimo formoje yra Boolean tipo laukas prisiminti, kuris vėliau perduos, ar prisijungtą vartotoją reikės prisiminti kompiuteryje.
 
 ## Modifikuojame registracijos funkciją
 
 ```
-@app.route("/registruotis", methods=['GET', 'POST'])
-def registruotis():
-    db.create_all()
+import forms
+from flask_bcrypt import Bcrypt
+
+@app.route('/register', methods=['GET', 'POST'])
+def register():
     if current_user.is_authenticated:
         return redirect(url_for('index'))
-    form = forms.RegistracijosForma()
+    form = forms.RegistrationForm()
     if form.validate_on_submit():
-        koduotas_slaptazodis = bcrypt.generate_password_hash(
+        hashed_password = Bcrypt.generate_password_hash(
             form.slaptazodis.data).decode('utf-8')
-        vartotojas = Vartotojas(
-            vardas=form.vardas.data, el_pastas=form.el_pastas.data, slaptazodis=koduotas_slaptazodis)
-        db.session.add(vartotojas)
+        user = User(
+            username=form.name.data, password=hashed_password)
+        db.session.add(user)
         db.session.commit()
         flash('Sėkmingai prisiregistravote! Galite prisijungti', 'success')
         return redirect(url_for('index'))
