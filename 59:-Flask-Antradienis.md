@@ -446,15 +446,9 @@ def new_record():
 </form>
 {% endblock %}
 ```
-**Paskaitos kodas**: https://github.com/MantasSka/CA_Python/tree/master/67-Flask-Naudotojai
+**Paskaitos kodas**: Pridėti
 
 ## Užduotis:
-
-**Nesudėtinga**: Atkartoti šiandienos medžiagą, pamėginti suprogramuoti aplikaciją patiems
-
-**Sudėtinga**: Padaryti biudžeto programą kurioje galime surašyti savo išlaidas ir pajamas remiantis šiandienos tema. 
-
-
 
 
 
