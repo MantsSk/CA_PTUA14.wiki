@@ -249,11 +249,16 @@ print(json.loads(r.text))
 
 Sukurti Flask API programą, kuri:
 
+# Užduotis
+
+Sukurti Flask API programą, kuri:
+
 * Per API (padavus JSON duomenis) leistų įvesti prekę į duomenų bazę (jos formavimui panaudoti sqlalchemy ORM).
-* Prekė turi turėti id, pavadinimą, kainą ir kiekį
+* Prekė turi turėti id, pavadinimą, kainą ir kiekį (galima keisti prekę į bet ką kitą, svarbu kad būtų viena lentelę ir turėtų kelis stulpelius)
 * Per API leistų sukurti prekę
 * Per API leistų peržiūrėti visas įvestas prekes
 * Per API leistų peržiūrėti vieną konkrečią prekę
 * Per API leistų pakoreguoti prekę
 * Per API leistų ištrinti prekę
-* Pratestuoti kiekvieną endpointą
+* Pasitestuoti kiekvieną endpointą (panaudoti bent po 1 kartą)
+
