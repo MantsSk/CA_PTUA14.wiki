@@ -121,6 +121,25 @@ We get username by using current_user that is provided by flask-login and we pas
         <span style="float:right; color:black; padding-right: 20px;">Hello, {{ username }}!</span>
 ```
 
+Also, we can change the logic of menu buttons if user is logged in/logged out, we can use this code:
+
+```
+<div class="navbar">
+    <a class="{% if active == 'home' %}active{% endif %}" href="{{ url_for('home') }}">Home</a>
+    {% if current_user.is_authenticated %}
+        <a href="{{ url_for('new_post') }}">Add post</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+        <span style="float:right; color:black; padding-right: 20px;">Hello, {{ username }}!</span>
+    {% else %}
+        <a href="{{ url_for('register') }}">Register</a>
+        <a href="{{ url_for('login') }}">Login</a>
+    {% endif %}
+</div>
+```
+
+The only we changed here is that instead of looking at the 'username' session variable, we use the flask-login current_user object. We use `current_user.is_authenticated()`. It will automatically detect if current_user is logged in or not.  
+
+
 ## Registration and bcrypt
 
 Currently, we store the passwords in plain text in our database, which is a very bad security practice. Let's fix that.
