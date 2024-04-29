@@ -187,7 +187,7 @@ We use `bcrypt.check_password_hash` to compare value from database to our applie
 
 In this lesson, we significantly improved the security and functionality of our Flask application by integrating Flask-Login for user authentication and Flask-Bcrypt for secure password hashing.  With these enhancements, our Flask application now offers secure user authentication and password management
 
-### Exercise
+# Exercise!
 
 ## 1:
 
