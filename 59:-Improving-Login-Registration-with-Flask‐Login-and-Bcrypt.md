@@ -104,24 +104,15 @@ Modifying the logout route is quite similar, we just use built-in flask login ca
 
 ### Making registered username visible after login:
 
-Let's modify our home route, to get the username from flask-login, instead of sessions:
+Let's modify our home route, we will use current_user object that flask-login provides in our template, so no need to pass our username session variable anymore. Our "home" route can look like this:
 
 ```
 @app.route('/')
 def home():
-    if current_user.is_authenticated:
-        username = current_user.username
-    else:
-        username = None
-    return render_template('index.html', username=username)
+    return render_template('index.html')
 ```
 
-We get username by using current_user that is provided by flask-login and we pass it into the template of index.html. index.html inherits this line of code from base.html to render the username:
-```
-        <span style="float:right; color:black; padding-right: 20px;">Hello, {{ username }}!</span>
-```
-
-Also, we can change the logic of menu buttons if user is logged in/logged out, we can use this code:
+We will modify base template to look like this:
 
 ```
 <div class="navbar">
@@ -129,7 +120,7 @@ Also, we can change the logic of menu buttons if user is logged in/logged out, w
     {% if current_user.is_authenticated %}
         <a href="{{ url_for('new_post') }}">Add post</a>
         <a href="{{ url_for('logout') }}">Logout</a>
-        <span style="float:right; color:black; padding-right: 20px;">Hello, {{ username }}!</span>
+        <span style="float:right; color:black; padding-right: 20px;">Hello, {{ current_user.username }}!</span>
     {% else %}
         <a href="{{ url_for('register') }}">Register</a>
         <a href="{{ url_for('login') }}">Login</a>
@@ -137,8 +128,18 @@ Also, we can change the logic of menu buttons if user is logged in/logged out, w
 </div>
 ```
 
-The only we changed here is that instead of looking at the 'username' session variable, we use the flask-login current_user object. We use `current_user.is_authenticated()`. It will automatically detect if current_user is logged in or not.  
+We replaced username session variable with current_user object that is accessible in template. 
 
+We check if user is authenticated with `current_user.is_authenticated()`:
+```
+    {% if current_user.is_authenticated %}
+```
+
+And we print out the username by using:
+
+```
+        <span style="float:right; color:black; padding-right: 20px;">Hello, {{ current_user.username }}!</span>
+```
 
 ## Registration and bcrypt
 
