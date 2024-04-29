@@ -191,7 +191,7 @@ In this lesson, we significantly improved the security and functionality of our 
 
 ## 1:
 
-Fix this Flask application and the problems it has:
+Fix this Flask [application](https://github.com/MantsSk/CA_PTUA10/tree/master/59Pamoka%20-%20FlaskPostsRegistrationLogin/task_begin_code) and the problems it has:
 
 Use provided credentials to log in:
 username - code
