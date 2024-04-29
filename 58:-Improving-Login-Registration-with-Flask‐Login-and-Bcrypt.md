@@ -12,7 +12,7 @@ In the previous lesson, we managed user sessions using Flask's built-in session 
 * Simplicity: Flask-Login abstracts away many of the complexities of session management and user authentication, making it easier to implement and maintain these features in your application.
 * Robustness: Flask-Login is a widely used and well-maintained extension for Flask, ensuring that it stays up-to-date with the latest security best practices and features.
 
-## Installation
+### Installation
 
 We can install the package, by using:
 `pip install flask_login`
@@ -121,5 +121,68 @@ We get username by using current_user that is provided by flask-login and we pas
         <span style="float:right; color:black; padding-right: 20px;">Hello, {{ username }}!</span>
 ```
 
+## Registration and bcrypt
 
+Currently, we store the passwords in plain text in our database, which is a very bad security practice. Let's fix that.
 
+### flask-bcrypt installation
+
+```
+pip install flask-bcrypt
+```
+
+### Modify existing register route
+
+```
+from flask_bcrypt import Bcrypt
+
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    if request.method == 'POST':
+        username = request.form['username']
+        password = request.form['password']
+        user = User.query.filter_by(username=username).first()
+        if user:
+            return render_template('register.html', message='Username already exists')
+        hashed_password = bcrypt.generate_password_hash(password).decode('utf-8')
+        new_user = User(username=username, password=hashed_password)
+        db.session.add(new_user)
+        db.session.commit()
+        session['username'] = username
+        return redirect(url_for('login'))
+    return render_template('register.html')
+```
+
+We modified a few lines in our register route:
+
+`hashed_password = bcrypt.generate_password_hash(password).decode('utf-8')`
+
+We still use the same password that user provides, but this time we hash a password with bcrypt.generatete_password_hash_method() and we add it to the database.
+
+If you would take a look at the database, you would see the result:
+<img width="546" alt="image" src="https://github.com/MantsSk/CA_PTUA10/assets/22573801/1aad55a4-0297-4717-94ec-43a9b738b93b">
+
+### Fixing login
+
+However, there is one problem. We cannot log in anymore! That is because our login method doesn't check for hashing! We can easily do this by modifying our login code:
+
+```
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        username = request.form['username']
+        password = request.form['password']
+        user = User.query.filter_by(username=username).first()
+        if user and bcrypt.check_password_hash(user.password, password):
+            login_user(user)
+            return redirect(url_for('home'))
+        else:
+            return render_template('login.html', message='Invalid username or password')
+    return render_template('login.html')
+```
+
+We use `bcrypt.check_password_hash` to compare value from database to our applied hashing and see if the values are the same. 
+
+### Summary
+
+In this lesson, we significantly improved the security and functionality of our Flask application by integrating Flask-Login for user authentication and Flask-Bcrypt for secure password hashing.  With these enhancements, our Flask application now offers secure user authentication and password management
