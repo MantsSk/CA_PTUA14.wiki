@@ -156,6 +156,8 @@ pip install flask-bcrypt
 ```
 from flask_bcrypt import Bcrypt
 
+bcrypt = Bcrypt(app)
+
 @app.route('/register', methods=['GET', 'POST'])
 def register():
     if request.method == 'POST':
