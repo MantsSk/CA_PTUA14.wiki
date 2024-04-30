@@ -245,7 +245,7 @@ class Post(db.Model):
     content = db.Column(db.Text, nullable=False)
     date_posted = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
-    author = relationship('User', backref='posts')
+    author = relationship('User', back_populates='posts')
 ```
 
 * user_id column establishes a foreign key relationship with the id column of the User model.
