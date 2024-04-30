@@ -230,7 +230,7 @@ with app.app_context():
 
 ## Improving our application with Post ability
 
-Lets continue with our application that we made in past lectures - 
+Lets continue with our application that we made in past lectures - https://github.com/MantsSk/CA_PTUA10/tree/master/59Pamoka%20-%20FlaskLoginRegistartionImprovement/end_code
 
 First, let's modify our database schema to accommodate posts. We'll create a new model for posts and establish a one-to-many relationship between the User and Post models.
 
@@ -263,7 +263,7 @@ class User(UserMixin, db.Model):
     posts = relationship('Post', back_populates='author')
 ```
 
-### Modifying Post Creation and Display
+### Modifying Post Creation and Display 
 
 Now, let's update our routes and templates to allow users to create posts and view them.
 
