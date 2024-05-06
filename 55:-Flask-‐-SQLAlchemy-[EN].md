@@ -17,15 +17,12 @@ Let's create a simple Flask application in a file named `app.py`, but this time 
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 
-app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///example.db'
-db = SQLAlchemy(app)
+app: Flask = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI']: str = 'sqlite:///example.db'
+db: SQLAlchemy = SQLAlchemy(app)
 
 with app.app_context():
     db.create_all()
-
-if __name__ == '__main__':
-    app.run(debug=True)
 ```
 
 Things you should already know in this code:
@@ -46,9 +43,6 @@ class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
     email = db.Column(db.String(120), unique=True, nullable=False)
-
-    def __repr__(self):
-        return '<User %r>' % self.username
 ```
 
 In the above code:
@@ -59,12 +53,7 @@ In the above code:
 
 ## Performing CRUD Operations
 
-Put all code below, later we will move our database operations to separate files:
-
-```
-if __name__ == '__main__':
-    with app.app_context():
-```
+Put all code below the db.create_all()
 
 ### Create
 
@@ -73,9 +62,9 @@ Creating new records in the database involves instantiating an object of the cor
 #### Creating a new user
 
 ```
-new_user = User(username='john_doe', email='john@example.com')
-db.session.add(new_user)
-db.session.commit()
+    new_user: User = User(username='john_doe', email='john@example.com')
+    db.session.add(new_user)
+    db.session.commit()
 ```
 
 In this code:
@@ -87,13 +76,16 @@ In this code:
 ### Read 
 
 ```
-# Fetching all users
-all_users = User.query.all()
+from typing import List
 
-# Fetching a user by id
-user_obj =  db.session.get(User, 1)
+    # Fetching all users
+    all_users: List[User] = User.query.all()
 
-print(user_obj.email)
+    # Fetching a user by id
+    user_obj: User = db.session.get(User, 1)
+
+    if user_obj:
+        print(user_obj.email)
 ```
 
 In this code:
@@ -105,12 +97,12 @@ In this code:
 Updating records in the database involves retrieving the record, modifying its attributes, and committing the changes to persist them in the database.
 
 ```
-# Updating a user's email
-user_obj =  db.session.get(User, 1)
-user_obj.email = 'new5_email@example.com'
-db.session.commit()
+    user_obj: User = db.session.get(User, 1)
 
-print(user_obj.email) # new5_email@example.com
+    if user_obj:
+        user_obj.email = 'new5_email@example.com'
+        db.session.commit()
+        print(user_obj.email)  # new5_email@example.com
 ```
 
 In this code:
@@ -123,10 +115,12 @@ In this code:
 Deleting records from the database involves retrieving the record and then deleting it from the session and committing the changes to persist the deletion in the database.
 
 ```
-# Deleting a user
-user_obj =  db.session.get(User, 1)
-db.session.delete(user_obj)
-db.session.commit()
+    # Fetching a user by id
+    user_obj: User = db.session.get(User, 1)
+
+    if user_obj:
+        db.session.delete(user_obj)
+        db.session.commit()
 ```
 
 In this code:
@@ -136,7 +130,6 @@ In this code:
 * Finally, we commit the changes to the database using db.session.commit() to persist the deletion of the user record.
 
 ### Exercise
-#### Exercise #1
 You are presented with initial Python code that already includes the Student model and comments explaining the basic functions.
 
 Your task is to expand this code by adding function implementations to perform CRUD (Create, Read, Update, Delete) operations on student data in the database:
@@ -151,19 +144,20 @@ Your task is to expand this code by adding function implementations to perform C
 ```
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
+from typing import List, Optional
 
-app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///students.db'
-db = SQLAlchemy(app)
+app: Flask = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI']: str = 'sqlite:///students.db'
+db: SQLAlchemy = SQLAlchemy(app)
 
 # Define the Student model
 class Student(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(100), nullable=False)
-    age = db.Column(db.Integer, nullable=False)
-    grade = db.Column(db.String(10), nullable=False)
+    id: int = db.Column(db.Integer, primary_key=True)
+    name: str = db.Column(db.String(100), nullable=False)
+    age: int = db.Column(db.Integer, nullable=False)
+    grade: str = db.Column(db.String(10), nullable=False)
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"<Student {self.name}>"
 
 # Create the database and tables
@@ -172,29 +166,30 @@ with app.app_context():
 
 # Helper functions for CRUD operations
 
-def add_student(name, age, grade):
+def add_student(name: str, age: int, grade: str) -> None:
     # TODO: Implement this function to add a new student to the database
     pass
 
-def get_student_by_id(id):
+def get_student_by_id(id: int) -> Optional[Student]:
     # TODO: Implement this function to get a student by their ID
     pass
 
-def get_all_students():
+def get_all_students() -> List[Student]:
     # TODO: Implement this function to get all students from the database
     pass
 
-def update_student(id, name, age, grade):
+def update_student(id: int, name: str, age: int, grade: str) -> None:
     # TODO: Implement this function to update a student's information by their ID
     pass
 
-def delete_student(id):
+def delete_student(id: int) -> None:
     # TODO: Implement this function to delete a student by their ID
     pass
 
 if __name__ == '__main__':
     # Sample usage of the functions:
     with app.app_context():
+        pass
         # Add students
         # TODO: Use the add_student function to add new students
 
