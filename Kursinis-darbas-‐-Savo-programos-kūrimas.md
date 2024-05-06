@@ -58,5 +58,3 @@ Sukurtą programą reikės pristatyti numatytoje šio kurso paskaitoje. Joje dal
 - Kodas parašytas labai netvarkingai, išmėtytai. Nesilaikoma PEP standartų kurių mokėmės ir t.t. 
 
 Ir svarbiausia. Programa neturėtų būti kurso metu darytų dalykų kopija. Beabejo tai nereiškia, kad negalite išmoktais dalykais remtis. Tai net rekomenduotina. Svarbiausia, kad tai nebūtų visiška kopija. 
-
-# Pavyzdžiai (bus papildyta artimiausiu metu) 
