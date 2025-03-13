@@ -1,6 +1,6 @@
 # Lecture 1: React Introduction, JSX, Project Setup, and Basic Components
 
-Welcome to your first lecture in our full-stack news website course! Today, we'll introduce React, explore JSX, set up your project, and create three essential components: a **Header**, an **Article**, and a **Footer**. We'll also introduce CSS to style these components.
+Welcome to your first lecture in our full-stack news website course! Today, we'll introduce React, explore JSX, set up your project using **Vite**, and create three essential components: a **Header**, an **Article**, and a **Footer**. We'll also introduce CSS to style these components.
 
 ---
 
@@ -33,6 +33,7 @@ const element = <h1>Hello, React!</h1>;
 ```
 
 **JSX rules to remember:**
+
 - Every JSX must return a single parent element (use `<div>` or `<React.Fragment>`).
 - JSX expressions are embedded within curly braces `{}`:
 
@@ -48,11 +49,11 @@ const greeting = <h1>Hello, {name}!</h1>;
 Before coding, install these tools:
 
 - **Node.js:** Enables JavaScript execution outside the browser.
-- **npm:** Manages JavaScript libraries and dependencies.
+- **npm or yarn:** Manages JavaScript libraries and dependencies.
 
 ### Steps to Set Up:
 
-1. **Download and Install Node.js:** Visit [[[nodejs.org](https://nodejs.org/)](https://nodejs.org//)](https://nodejs.org) and select the latest LTS version.
+1. **Download and Install Node.js:** Visit [[nodejs.org](https://nodejs.org/)](https://nodejs.org/) and select the latest LTS version.
 2. **Verify Installation:**
 
 Run in your terminal:
@@ -64,43 +65,47 @@ npm -v
 
 These commands verify your installations.
 
-### Using `npx`
+### Using Vite to Set Up React
 
-`npx` lets you run JavaScript packages without globally installing them, preventing global dependency issues:
+Vite is a faster, lightweight alternative to Create React App (CRA). We will use it to set up our React project.
 
-```bash
-npx create-react-app news-website
-```
-
-This command temporarily downloads and runs `create-react-app`.
-
----
-
-## 4. Creating Your React Project
-
-Setup your React project quickly:
+#### Create a New React Project with Vite:
 
 ```bash
-npx create-react-app news-website
+npm create vite@latest news-website --template reacti
 ```
 
-### Project Structure:
-
-- **node_modules/**: Contains libraries and dependencies.
-- **public/**: Static files (HTML, images).
-- **src/**: Your React component source code.
-- **package.json:** Lists dependencies and project scripts.
-
-### Start the Development Server:
-
-Navigate to your project folder and start your server:
+Navigate to your project directory:
 
 ```bash
 cd news-website
-npm start
 ```
 
-Your React application will open in your browser at `http://localhost:3000`.
+Install dependencies:
+
+```bash
+npm install
+```
+
+### Start the Development Server:
+
+```bash
+npm run dev
+```
+
+Your React application will open in your browser, usually at `http://localhost:5173`.
+
+---
+
+## 4. Project Structure in Vite
+
+A Vite project structure is slightly different from CRA:
+
+- **node\_modules/**: Contains libraries and dependencies.
+- **public/**: Static files (HTML, images).
+- **src/**: Your React component source code.
+- **index.html**: The root HTML file.
+- **vite.config.js**: Configuration for Vite.
 
 ---
 
@@ -112,7 +117,7 @@ React components help you organize your user interface into smaller, reusable pi
 
 The **Header** component displays the title of the website. It is placed at the top of the page and provides a welcoming message.
 
-#### Create `src/components/Header.js`:
+#### Create `src/components/Header.jsx`:
 
 ```jsx
 import React from 'react';
@@ -130,6 +135,7 @@ export default Header;
 ```
 
 #### Create `src/components/Header.css`:
+
 ```css
 .header {
   background-color: #282c34;
@@ -145,7 +151,7 @@ export default Header;
 
 The **Article** component represents a news article on the page. It includes a headline and content.
 
-#### Create `src/components/Article.js`:
+#### Create `src/components/Article.jsx`:
 
 ```jsx
 import React from 'react';
@@ -164,6 +170,7 @@ export default Article;
 ```
 
 #### Create `src/components/Article.css`:
+
 ```css
 .article {
   padding: 20px;
@@ -177,7 +184,7 @@ export default Article;
 
 The **Footer** component provides a copyright notice at the bottom of the page.
 
-#### Create `src/components/Footer.js`:
+#### Create `src/components/Footer.jsx`:
 
 ```jsx
 import React from 'react';
@@ -195,6 +202,7 @@ export default Footer;
 ```
 
 #### Create `src/components/Footer.css`:
+
 ```css
 .footer {
   background-color: #f1f1f1;
@@ -205,11 +213,11 @@ export default Footer;
 
 ---
 
-## 6. Integrating Components in App.js
+## 6. Integrating Components in App.jsx
 
 Combine the components you've created into your main application file:
 
-**`src/App.js`:**
+**`src/App.jsx`****:**
 
 ```jsx
 import React from 'react';
@@ -237,7 +245,7 @@ export default App;
 
 ## Quick Demo Recap
 
-- Set up a React project with Create React App.
+- Set up a React project with **Vite** (faster than CRA).
 - Learned JSX basics and React component concepts.
 - Created and integrated simple reusable components.
 - Introduced CSS to style components (each component has its own CSS file).
@@ -248,7 +256,7 @@ export default App;
 
 ## Practical Exercise
 
-- Create your React project.
+- Create your React project using Vite.
 - Build components (`Header`, `Article`, `Footer`).
 - Add CSS styles specific to each component.
 
@@ -256,7 +264,11 @@ Start your project:
 
 ```bash
 cd news-website
-npm start
+npm run dev
 ```
 
 ---
+
+**Next Lecture:** Props, Rendering Multiple Articles, Creating an ArticleList Component, and Advanced CSS Styling.
+
+Happy coding, and see you in the next lecture!
