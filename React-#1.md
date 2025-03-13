@@ -268,7 +268,3 @@ npm run dev
 ```
 
 ---
-
-**Next Lecture:** Props, Rendering Multiple Articles, Creating an ArticleList Component, and Advanced CSS Styling.
-
-Happy coding, and see you in the next lecture!
