@@ -1,6 +1,6 @@
 # Lecture 1: React Introduction, JSX, Project Setup, and Basic Components
 
-Welcome to your first lecture in our full-stack news website course! Today, we'll introduce React, explore JSX, set up your project, and create three essential components: a **Header**, an **Article**, and a **Footer**. We'll clearly explain each step so you feel comfortable building web applications with React.
+Welcome to your first lecture in our full-stack news website course! Today, we'll introduce React, explore JSX, set up your project, and create three essential components: a **Header**, an **Article**, and a **Footer**. We'll also introduce CSS to style these components.
 
 ---
 
@@ -52,8 +52,7 @@ Before coding, install these tools:
 
 ### Steps to Set Up:
 
-1. **Download and Install Node.js:** Visit [[nodejs.org](https://nodejs.org/)](https://nodejs.org) and select the latest LTS version.
-
+1. **Download and Install Node.js:** Visit [[[nodejs.org](https://nodejs.org/)](https://nodejs.org//)](https://nodejs.org) and select the latest LTS version.
 2. **Verify Installation:**
 
 Run in your terminal:
@@ -77,7 +76,7 @@ This command temporarily downloads and runs `create-react-app`.
 
 ---
 
-## 3. Creating Your React Project
+## 4. Creating Your React Project
 
 Setup your React project quickly:
 
@@ -105,22 +104,24 @@ Your React application will open in your browser at `http://localhost:3000`.
 
 ---
 
-## 4. Building Basic Components
+## 5. Building Basic Components
 
 React components help you organize your user interface into smaller, reusable pieces. You'll build:
 
-### 4.1. Header Component
+### 5.1. Header Component
 
-Create `src/components/Header.js`:
+The **Header** component displays the title of the website. It is placed at the top of the page and provides a welcoming message.
+
+#### Create `src/components/Header.js`:
 
 ```jsx
 import React from 'react';
+import './Header.css';
 
-// Header component displays a dynamic title passed via props
-function Header({ title }) {
+function Header() {
   return (
-    <header>
-      <h1>{title}</h1>
+    <header className="header">
+      <h1>Welcome to the News Website!</h1>
     </header>
   );
 }
@@ -128,26 +129,33 @@ function Header({ title }) {
 export default Header;
 ```
 
-**Key Points:**
-- Components must have one root element in their return statement.
-- `export default` makes the component available to other files.
+#### Create `src/components/Header.css`:
+```css
+.header {
+  background-color: #282c34;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+```
 
-### 4.2. Article Component
+---
 
-Shows an article with conditional image rendering:
+### 5.2. Article Component
+
+The **Article** component represents a news article on the page. It includes a headline and content.
+
+#### Create `src/components/Article.js`:
 
 ```jsx
 import React from 'react';
+import './Article.css';
 
-// Article displays headline, summary, and optional image
-function Article({ title, summary, imageUrl }) {
+function Article() {
   return (
-    <article>
-      {imageUrl && (
-        <img src={imageUrl} alt={title} style={{ maxWidth: "100%" }} />
-      )}
-      <h2>{title}</h2>
-      <p>{summary}</p>
+    <article className="article">
+      <h2>Breaking News: React is Awesome!</h2>
+      <p>React simplifies UI development through reusable components and intuitive structure.</p>
     </article>
   );
 }
@@ -155,28 +163,44 @@ function Article({ title, summary, imageUrl }) {
 export default Article;
 ```
 
-**Conditional Rendering:**
-- `{imageUrl && ...}` conditionally shows content based on prop availability.
+#### Create `src/components/Article.css`:
+```css
+.article {
+  padding: 20px;
+  border-bottom: 1px solid #ddd;
+}
+```
 
 ---
 
-## 5. Footer Component
+### 5.3. Footer Component
 
-Simple footer information for your site:
+The **Footer** component provides a copyright notice at the bottom of the page.
+
+#### Create `src/components/Footer.js`:
 
 ```jsx
 import React from 'react';
+import './Footer.css';
 
-// Footer with static content
 function Footer() {
   return (
-    <footer>
+    <footer className="footer">
       <p>&copy; 2025 News Website. All rights reserved.</p>
     </footer>
   );
 }
 
 export default Footer;
+```
+
+#### Create `src/components/Footer.css`:
+```css
+.footer {
+  background-color: #f1f1f1;
+  padding: 10px;
+  text-align: center;
+}
 ```
 
 ---
@@ -192,23 +216,14 @@ import React from 'react';
 import Header from './components/Header';
 import Article from './components/Article';
 import Footer from './components/Footer';
+import './App.css';
 
 function App() {
-  const sampleArticle = {
-    title: "Breaking News: React is Awesome!",
-    summary: "React simplifies UI development through reusable components and intuitive structure.",
-    imageUrl: "https://via.placeholder.com/600x400",
-  };
-
   return (
     <div className="App">
-      <Header title="Welcome to the News Website!" />
+      <Header />
       <main>
-        <Article 
-          title={sampleArticle.title}
-          summary={sampleArticle.summary}
-          imageUrl={sampleArticle.imageUrl}
-        />
+        <Article />
       </main>
       <Footer />
     </div>
@@ -218,10 +233,6 @@ function App() {
 export default App;
 ```
 
-**Important Concepts Explained:**
-- **Root Element:** Every JSX return must have a single root element (`<div>` here).
-- **Export/Import:** `export default` makes a component reusable across your project. `import` statements with `'./'` mean you're importing from a local file in your project directory.
-
 ---
 
 ## Quick Demo Recap
@@ -229,6 +240,9 @@ export default App;
 - Set up a React project with Create React App.
 - Learned JSX basics and React component concepts.
 - Created and integrated simple reusable components.
+- Introduced CSS to style components (each component has its own CSS file).
+
+*Note:* You can also centralize styles in a `styles.css` file if preferred.
 
 ---
 
@@ -236,7 +250,7 @@ export default App;
 
 - Create your React project.
 - Build components (`Header`, `Article`, `Footer`).
-- Experiment with changing props and observing updates.
+- Add CSS styles specific to each component.
 
 Start your project:
 
@@ -246,7 +260,3 @@ npm start
 ```
 
 ---
-
-**Next Lecture:** Advanced JSX, CSS styling, component composition, and passing data through props.
-
-Happy coding, and see you in the next lecture!
