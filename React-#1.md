@@ -72,8 +72,10 @@ Vite is a faster, lightweight alternative to Create React App (CRA). We will use
 #### Create a New React Project with Vite:
 
 ```bash
-npm create vite@latest news-website --template reacti
+npm create vite@latest news-website --template react
 ```
+
+Pick a JavaScript template. 
 
 Navigate to your project directory:
 
