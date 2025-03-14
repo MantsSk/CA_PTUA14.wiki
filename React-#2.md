@@ -116,6 +116,77 @@ Now, the app will dynamically render multiple articles using `ArticleList`.
 
 ---
 
+## 4. Adding Click Counter To State in our Article 
+
+To add interactivity, we’ll enhance our Article component by adding a basic state that counts clicks. In React, state is an object that holds data specific to a component and can change over time. When state updates, React re-renders the component to reflect the change.
+
+Follow these steps:
+
+**Import the useState Hook:**
+Begin by importing useState from React.
+
+```
+import React, { useState } from 'react';
+```
+
+**Initialize the State:**
+Inside the component, initialize a state variable named clickCount with an initial value of 0. The state will have a method setClickCount which will update the value of clickCount.
+
+```
+  const [clickCount, setClickCount] = useState(0);
+```
+
+**Handle Click Events:**
+Create a function (handleArticleClick) that updates the state by incrementing clickCount when the article is clicked.
+
+```
+  // Increment the click count each time the article is clicked
+  const handleArticleClick = () => {
+    setClickCount(prevCount => prevCount + 1);
+  };
+```
+
+**Display the Click Count:**
+Render the current click count in the UI, so users see how many times the article has been clicked.
+
+```
+      <p>Clicked: {clickCount} times</p>
+```
+
+**Full code:**
+
+```
+import React, { useState } from 'react';
+import './Article.css';
+
+function Article({ title, content }) {
+  // Declare a state variable for the click count, starting at 0
+  const [clickCount, setClickCount] = useState(0);
+
+  // Increment the click count each time the article is clicked
+  const handleArticleClick = () => {
+    setClickCount(prevCount => prevCount + 1);
+  };
+
+  return (
+    <article className="article" onClick={handleArticleClick}>
+      <h2>{title}</h2>
+      <p>{content}</p>
+      <p>Clicked: {clickCount} times</p>
+    </article>
+  );
+}
+
+export default Article;
+```
+
+Explanation:
+
+**State in React:** Unlike props (which are passed in), state is managed within the component. It holds dynamic data—in this case, the number of times an article is clicked. When you call setClickCount, React automatically re-renders the component to show the updated count.
+
+**Event Handling:** The onClick event is attached to the <article> element. Each click triggers the handleArticleClick function, which increases the clickCount by one.
+
+
 ## 4. Advanced CSS Styling
 
 To make the articles look better, we'll add more styles to `Article.css` and `ArticleList.css`.
