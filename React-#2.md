@@ -1,4 +1,4 @@
-# Lecture 2: Props, Multiple Articles, ArticleList Component, and Advanced CSS
+# Lecture 2: Props, Multiple Articles, ArticleList Component
 
 Welcome to the second lecture in our full-stack news website course! In this lecture, we'll explore:
 
@@ -127,6 +127,7 @@ To make the articles look better, we'll add more styles to `Article.css` and `Ar
   border-radius: 8px;
   padding: 20px;
   margin: 10px 0;
+  width: 80%;
   box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
 }
 
