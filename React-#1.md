@@ -6,7 +6,11 @@ Welcome to your first lecture in our full-stack news website course! Today, we'l
 
 ## 1. What is React?
 
-React is a popular JavaScript library developed by Facebook for building interactive user interfaces. It allows you to divide a webpage into smaller, reusable pieces called **components**, simplifying development and maintenance.
+React is a popular JavaScript library developed by Facebook for building interactive user interfaces. It allows you to divide a webpage into smaller, reusable pieces called **components**, simplifying development and maintenance. JSX allows us to write HTML elements in JavaScript and place them in the DOM without any createElement()  and/or appendChild() methods.
+
+JSX converts HTML tags into react elements.
+
+
 
 ### Why Use React?
 
