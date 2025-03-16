@@ -357,15 +357,14 @@ body {
 
 ## Practical Exercise
 
+#### Exercise #1
+
 - Create your React project using Vite.
-- Build components (`Header`, `Article`, `Footer`).
+- Build components (`Header`, `Footer` as an example).
 - Add CSS styles specific to each component.
 
-Start your project:
+#### Exercise #2 
 
-```bash
-cd news-website
-npm run dev
-```
-
+- Think what course project would you like to do. News website, shop website, maybe blog? 
+- Create another component that would fit to this website. (Example - `Product`) 
 ---
