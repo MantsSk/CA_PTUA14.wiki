@@ -230,16 +230,13 @@ To make the articles look better, we'll add more styles to `Article.css` and `Ar
 
 ---
 
-## Quick Demo Recap
-
-- Introduced **props** to pass data dynamically.
-- Created multiple **articles** using an array.
-- Built an **ArticleList** component to display multiple articles.
-- Enhanced styling for better UI.
-
----
-
 ## Practical Exercise
+
+#### 1st exercise
+
+Improve your application according to what we did in lecture
+
+#### 2nd exercise
 
 - Modify `Article.js` to accept an `imageUrl` prop and display an optional image.
 - Add more styles to improve the look of the news list.
@@ -251,9 +248,5 @@ cd news-website
 npm start
 ```
 
----
-
-**Next Lecture:** Event Handling, State Management, and Interactivity in React.
-
-Happy coding, and see you in the next lecture!
+# 
 
