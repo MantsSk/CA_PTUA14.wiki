@@ -238,6 +238,14 @@ Improve your application according to what we did in lecture
 
 #### 2nd exercise
 
+Modify Article.js to include a button that toggles a liked state using useState.
+
+The button should display "Like" when not liked and "Unlike" when liked.
+
+Optionally, adjust the article styling based on its liked state.
+
+#### 3rd exercise
+
 - Modify `Article.js` to accept an `imageUrl` prop and display an optional image.
 - Add more styles to improve the look of the news list.
 - Experiment by adding more articles to `ArticleList`.
@@ -248,5 +256,4 @@ cd news-website
 npm start
 ```
 
-# 
 
