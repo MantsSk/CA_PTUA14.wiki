@@ -38,6 +38,35 @@ function Modal({ show, onClose, children }) {
 export default Modal;
 ```
 
+### `src/components/Modal.css`
+
+```css
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.modal {
+  background: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+}
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+}
+```
+
 #### **Detailed Explanation:**
 
 - **Conditional Rendering:** The `if (!show) return null;` statement prevents the modal from rendering when it’s not needed, keeping the DOM clean.
@@ -139,40 +168,93 @@ function ArticleList() {
 export default ArticleList;
 ```
 
----
+### `src/components/ArticleFormList.css`
 
-## 4. CSS for Modal and Form Styling
 
-### `src/components/Modal.css`
+```
+/* ArticleFormList.css */
 
-```css
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+/* Container for the article list and form */
+.article-list-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
 }
-.modal {
-  background: #fff;
-  padding: 30px;
-  border-radius: 8px;
-  width: 90%;
-  max-width: 500px;
-}
-.close-button {
-  position: absolute;
-  top: 10px;
-  right: 10px;
+
+/* Button to add a new article */
+.article-list-container button {
+  background-color: #3498db;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
   cursor: pointer;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.article-list-container button:hover {
+  background-color: #2980b9;
+}
+
+/* Styling for the list of articles */
+.article-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Individual article item */
+.article {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Form styling */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+/* Submit button styling */
+button[type="submit"] {
+  background-color: #27ae60;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: #219150;
 }
 ```
 
-### 5. Recap and Key Takeaways
+---
+
+
+### 4. Recap and Key Takeaways
 #### What You've Learned:
 **Component Reusability:**
 You built a general-purpose Modal component that can be used to wrap any content, emphasizing component reusability and separation of concerns.
