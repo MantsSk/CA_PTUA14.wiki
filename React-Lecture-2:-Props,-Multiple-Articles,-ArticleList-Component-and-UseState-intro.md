@@ -5,7 +5,7 @@ Welcome to the second lecture in our full-stack news website course! In this lec
 1. **Props**: How to pass dynamic data to components.
 2. **Rendering Multiple Articles**: Display multiple news articles dynamically.
 3. **ArticleList Component**: A custom component to manage multiple articles.
-4. **More CSS Styling**: Enhancing the UI with better styling techniques.
+4. **More CSS Styling**: Enhancing the UI 
 
 ---
 
@@ -187,7 +187,7 @@ Explanation:
 **Event Handling:** The onClick event is attached to the <article> element. Each click triggers the handleArticleClick function, which increases the clickCount by one.
 
 
-## 4. Advanced CSS Styling
+## 4. CSS Styling
 
 To make the articles look better, we'll add more styles to `Article.css` and `ArticleList.css`.
 
@@ -226,7 +226,6 @@ To make the articles look better, we'll add more styles to `Article.css` and `Ar
 ### Styling Concepts Used:
 - **Box Shadows:** Added a shadow to each article for a card-like effect.
 - **Flexbox Layout:** Centering articles within the `article-list` container.
-- **Better Text Contrast:** Darker titles, lighter body text for readability.
 
 ---
 
@@ -249,11 +248,5 @@ Optionally, adjust the article styling based on its liked state.
 - Modify `Article.js` to accept an `imageUrl` prop and display an optional image.
 - Add more styles to improve the look of the news list.
 - Experiment by adding more articles to `ArticleList`.
-
-Start your project:
-```bash
-cd news-website
-npm start
-```
 
 
