@@ -44,7 +44,7 @@ export default Modal;
 - **Reusability via `children`**: By wrapping the modal’s content in `{children}`, this component can be used to display any type of content—not just forms.
 - **Event Propagation**: The close button triggers `onClose` so that the parent component can manage the modal’s visibility state.
 
-## 1. Building the New Article Form Component
+## 2. Building the New Article Form Component
 
 The New Article form is a **controlled form component** that gathers user input for new articles. It demonstrates key concepts like input handling, form submission, and state reset.
 
