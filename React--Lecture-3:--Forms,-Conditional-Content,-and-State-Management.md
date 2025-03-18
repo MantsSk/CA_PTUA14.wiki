@@ -8,6 +8,42 @@ In this lecture, you will build on your knowledge from Lectures 1 and 2 by addin
 - **Practice State Management**: Update complex component state, such as dynamically adding new articles.
 
 
+## 1. Creating a General-Purpose Modal Component
+
+A well-designed modal should be reusable across your project. We achieve this by creating a component that:
+
+- Accepts a `show` prop to determine visibility.
+- Uses the `children` prop to render arbitrary content.
+- Provides an `onClose` callback to signal when it should be hidden.
+
+### `src/components/Modal.jsx`
+
+```jsx
+import React from 'react';
+import './Modal.css';
+
+function Modal({ show, onClose, children }) {
+  if (!show) return null;
+
+  return (
+    <div className="modal-overlay">
+      <div className="modal">
+        <button className="close-button" onClick={onClose}>X</button>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export default Modal;
+```
+
+#### **Detailed Explanation:**
+
+- **Conditional Rendering:** The `if (!show) return null;` statement prevents the modal from rendering when it’s not needed, keeping the DOM clean.
+- **Reusability via `children`**: By wrapping the modal’s content in `{children}`, this component can be used to display any type of content—not just forms.
+- **Event Propagation**: The close button triggers `onClose` so that the parent component can manage the modal’s visibility state.
+
 ## 1. Building the New Article Form Component
 
 The New Article form is a **controlled form component** that gathers user input for new articles. It demonstrates key concepts like input handling, form submission, and state reset.
@@ -57,43 +93,6 @@ function NewArticleForm({ onSubmit }) {
 
 export default NewArticleForm;
 ```
-
-## 2. Creating a General-Purpose Modal Component
-
-A well-designed modal should be reusable across your project. We achieve this by creating a component that:
-
-- Accepts a `show` prop to determine visibility.
-- Uses the `children` prop to render arbitrary content.
-- Provides an `onClose` callback to signal when it should be hidden.
-
-### `src/components/Modal.jsx`
-
-```jsx
-import React from 'react';
-import './Modal.css';
-
-function Modal({ show, onClose, children }) {
-  if (!show) return null;
-
-  return (
-    <div className="modal-overlay">
-      <div className="modal">
-        <button className="close-button" onClick={onClose}>X</button>
-        {children}
-      </div>
-    </div>
-  );
-}
-
-export default Modal;
-```
-
-#### **Detailed Explanation:**
-
-- **Conditional Rendering:** The `if (!show) return null;` statement prevents the modal from rendering when it’s not needed, keeping the DOM clean.
-- **Reusability via `children`**: By wrapping the modal’s content in `{children}`, this component can be used to display any type of content—not just forms.
-- **Event Propagation**: The close button triggers `onClose` so that the parent component can manage the modal’s visibility state.
-
 
 ---
 
