@@ -173,7 +173,7 @@ export default ArticleList;
 }
 ```
 
-### 6. Recap and Key Takeaways
+### 5. Recap and Key Takeaways
 #### What You've Learned:
 **Component Reusability:**
 You built a general-purpose Modal component that can be used to wrap any content, emphasizing component reusability and separation of concerns.
