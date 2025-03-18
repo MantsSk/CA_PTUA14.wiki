@@ -187,3 +187,6 @@ You practiced showing and hiding UI elements based on state, which is critical f
 **State Management with useState:**
 You enhanced your application’s interactivity by managing multiple state values—from toggling modals to updating lists—demonstrating the power of React’s state management.
 
+### Practical Exercise
+**1st exercise**
+Improve your application according to what we did in lecture
