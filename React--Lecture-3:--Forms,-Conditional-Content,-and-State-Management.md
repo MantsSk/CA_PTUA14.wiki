@@ -269,5 +269,34 @@ You practiced showing and hiding UI elements based on state, which is critical f
 You enhanced your application’s interactivity by managing multiple state values—from toggling modals to updating lists—demonstrating the power of React’s state management.
 
 ### Practical Exercise
-**1st exercise**
+#### 1st exercise
+
 Improve your application according to what we did in lecture
+
+#### 2nd exercise
+
+Introduce a smooth fade-in/fade-out effect when the modal opens or closes.
+
+Modify the existing Modal.jsx and Modal.css files.
+
+Add CSS transitions to animate the modal’s appearance and disappearance.
+
+Ensure that the component still respects the show prop for conditional rendering.
+
+#### 3rd exercise 
+
+Use conditional rendering to enhance user feedback.
+
+In ArticleList.jsx, check the length of the articles array.
+
+If no articles exist, display a message such as “No articles available. Please add a new article.”
+
+Otherwise, display the list of articles as usual.
+
+
+#### 4th exercise 
+
+Allow users to edit articles already added to the list.
+
+
+
