@@ -328,7 +328,7 @@ function ArticleList() {
 
   // Function to update an existing article via PUT request
   const handleUpdateArticle = (updatedArticle) => {
-    fetch(http://127.0.0.1:8000/api/articles/${updatedArticle.id}/, {
+    fetch(`http://127.0.0.1:8000/api/articles/${updatedArticle.id}/`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json'
@@ -379,6 +379,7 @@ function ArticleList() {
 }
 
 export default ArticleList;
+
 ```
 
 ### 3.6 Update NewArticleForm
