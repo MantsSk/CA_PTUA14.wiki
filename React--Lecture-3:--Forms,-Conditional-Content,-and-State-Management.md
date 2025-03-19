@@ -168,7 +168,9 @@ function ArticleList() {
 export default ArticleList;
 ```
 
-### `src/components/ArticleFormList.css`
+### `src/components/NewArticleForm.css`
+
+This CSS could be spread out among components you already created.
 
 
 ```
