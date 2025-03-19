@@ -145,6 +145,7 @@ Your API endpoints:
 - Detail/Update/Delete: `http://127.0.0.1:8000/api/articles/<article_id>/`
 
 To test them out you can use CURL:
+
 `curl -X GET http://127.0.0.1:8000/api/articles/`
 
 `curl -X POST http://127.0.0.1:8000/api/articles/ -H "Content-Type: application/json" -d "{\"title\":\"Title\",\"content\":\"Content\"}"`
