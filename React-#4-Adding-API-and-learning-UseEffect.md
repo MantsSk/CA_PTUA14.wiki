@@ -457,5 +457,5 @@ When the form is submitted, include the id from initialData (if available) in th
 - **`useEffect`**: Fetching articles with loading and error states.
 - **Enhanced UX**: Clear feedback during asynchronous operations.
 
-You now have a dynamic React frontend connected to your Django backend, allowing robust article management in real-time. **Happy coding!**
+You now have a dynamic React frontend connected to your Django backend, allowing robust article management in real-time. 
 
