@@ -206,9 +206,6 @@ const articlesSlice = createSlice({
 export const { addArticle, updateArticle } = articlesSlice.actions;
 export default articlesSlice.reducer;
 ```
-
-Here's a much shorter, general explanation:
-
 ---
 
 **Summary:**
