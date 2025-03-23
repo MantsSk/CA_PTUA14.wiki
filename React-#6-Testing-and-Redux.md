@@ -1,7 +1,3 @@
-Below is the modified Chapter 6 that incorporates the corrections for testing (including wrapping with MemoryRouter), Redux integration, and project re-structuring—tailored for a Vite-based project.
-
----
-
 # Chapter 6: Testing, Redux, and Re-Structuring Your Application
 
 As your full-stack news website grows, ensuring that your code is robust, maintainable, and scalable is paramount. In this chapter, we focus on three core areas:
