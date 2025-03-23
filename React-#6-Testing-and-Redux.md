@@ -104,54 +104,7 @@ describe('Article Component', () => {
   });
 });
 ```
-
-### Example: Integration Test Scenario
-
-An integration test might simulate a user action across multiple components (e.g., opening a modal to add an article, and then verifying it appears in the list). For brevity, here’s a simplified integration test example:
-
-```jsx
-// src/tests/Integration.test.jsx
-import React from 'react';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
-import { Provider } from 'react-redux';
-import { store } from '../store';
-import Home from '../pages/Home';
-
-describe('Integration Test: Adding an Article', () => {
-  test('user adds an article and it appears in the list', async () => {
-    render(
-      <Provider store={store}>
-        <MemoryRouter>
-          <Home />
-        </MemoryRouter>
-      </Provider>
-    );
-    
-    // Assume Home contains a button to open the NewArticleForm modal.
-    const addButton = screen.getByText(/add new article/i);
-    fireEvent.click(addButton);
-    
-    // Fill out the form (assume labels "Title" and "Content" exist).
-    fireEvent.change(screen.getByLabelText(/title/i), { target: { value: 'New Test Article' } });
-    fireEvent.change(screen.getByLabelText(/content/i), { target: { value: 'This is a test article.' } });
-    
-    // Submit the form.
-    fireEvent.click(screen.getByText(/add article/i));
-    
-    // Wait for the new article to appear in the list.
-    await waitFor(() => {
-      expect(screen.getByText(/New Test Article/i)).toBeInTheDocument();
-      expect(screen.getByText(/This is a test article./i)).toBeInTheDocument();
-    });
-  });
-});
-```
-
-*Note:* The integration test assumes your Home component coordinates both the article list and the form for adding articles. Adjust the test based on your actual UI.
-
----
-
+]
 ## 6.2 Re-Structuring the Application
 
 ### Why Re-Structure?
@@ -179,9 +132,6 @@ Here’s a recommended structure for your Vite-based full-stack news website:
 │   ├── pages/                // Page-level components (Home, ArticleDetail, etc.)
 │   │   ├── Home.jsx
 │   │   └── ArticleDetail.jsx
-│   ├── store/                // Redux configuration and slices
-│   │   ├── index.js
-│   │   └── articlesSlice.js
 │   ├── tests/                // Unit and integration tests
 │   │   ├── Article.test.jsx
 │   │   └── Integration.test.jsx
