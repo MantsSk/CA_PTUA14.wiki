@@ -145,7 +145,6 @@ Here’s a recommended structure for your Vite-based full-stack news website:
 
 *Key Considerations:*
 - **Components vs. Pages:** Separate reusable components from full-page views.
-- **Store Directory:** Consolidate all Redux logic in one location.
 - **Tests Directory:** Keep tests alongside the components they target.
 - **Environment Configuration:** Use a `.env` file for sensitive or environment-specific settings.
 
