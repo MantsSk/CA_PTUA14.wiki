@@ -152,6 +152,8 @@ Here’s a recommended structure for your Vite-based full-stack news website:
 
 ## 6.3 Future Enhancements: Redux and Other Libraries
 
+[https://www.youtube.com/watch?v=_shA5Xwe8_4](https://www.youtube.com/watch?v=_shA5Xwe8_4)
+
 While this chapter focuses on testing and re-structuring, future enhancements might include centralized state management and additional libraries. For example:
 
 ### Redux
