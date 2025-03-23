@@ -133,7 +133,7 @@ npm install redux react-redux @reduxjs/toolkit
 
 Create `src/store/articlesSlice.js`:
 
-```
+```js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 // createAsyncThunk is used to create an async action for fetching articles.
