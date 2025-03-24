@@ -160,8 +160,6 @@ While this chapter focuses on testing and re-structuring, future enhancements mi
 - Centralizes state, making it easier to manage shared data across your application.
 - Provides predictable state updates via actions and reducers.
 
-Below is the "Redux Only" section that refactors your article state management to use Redux. This example shows how to create a Redux slice for articles (handling fetching, adding, updating, and deleting), configure the store, and integrate it into your app.
-
 ---
 
 ### Step 1: Install Redux Packages
